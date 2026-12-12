@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu Nutricionista IA — Cálculo Metabólico, Dieta Dinâmica e Impressão A4</title>
+    <meta
+      name="description"
+      content="Guia nutricional completo com cálculo metabólico Harris-Benedict, distribuição de macronutrientes, cardápio dinâmico otimizado, tabela de substituições e exportação A4 em 2 folhas."
+    />
+    <meta property="og:title" content="Meu Nutricionista IA" />
+    <meta
+      property="og:description"
+      content="Guia nutricional completo com cálculo metabólico Harris-Benedict, distribuição de macronutrientes, cardápio dinâmico otimizado, tabela de substituições e exportação A4 em 2 folhas."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('meu_nutricionista_ia_state_v10');
+          var parsed = raw ? JSON.parse(raw) : null;
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var shouldUseDark = parsed && typeof parsed.darkMode === 'boolean' ? parsed.darkMode : prefersDark;
+          if (shouldUseDark) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#f4f7f9] text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+    <div id="root" class="flex-1 flex flex-col"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

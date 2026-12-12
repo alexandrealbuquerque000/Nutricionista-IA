@@ -1,0 +1,6 @@
+{
+  "name": "Meu Nutricionista IA",
+  "description": "Guia nutricional completo com cálculo metabólico Harris-Benedict, distribuição de macronutrientes, cardápio dinâmico otimizado, tabela de substituições e exportação A4 em 2 folhas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
