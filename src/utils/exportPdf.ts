@@ -1,5 +1,6 @@
-import { jsPDF } from 'jspdf';
-import autoTable from 'jspdf-autotable';
+// jsPDF/autoTable são carregados sob demanda (import dinâmico) para o site
+// abrir rápido: quem só consulta o plano não baixa a biblioteca de PDF.
+import type { jsPDF } from 'jspdf';
 import { SUBSTITUTION_GROUPS } from '../data/foods';
 import type { AppState, EvaluationResult } from '../types/nutrition';
 import { formatPtBR } from './formatting';
@@ -389,7 +390,11 @@ function pdfDrawDottedLeader(doc: jsPDF, x1: number, x2: number, y: number): voi
   }
 }
 
-export function generateClinicalPDF(state: AppState, ev: EvaluationResult): boolean {
+export async function generateClinicalPDF(state: AppState, ev: EvaluationResult): Promise<boolean> {
+  const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+    import('jspdf'),
+    import('jspdf-autotable'),
+  ]);
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const includeMetabolic = state.includeMetabolicInPdf !== false;
   const includeShopping = state.includeShoppingInPdf !== false;

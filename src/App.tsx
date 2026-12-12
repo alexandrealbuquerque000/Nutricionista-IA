@@ -738,10 +738,11 @@ export default function App() {
     }, 180);
   };
 
-  const handleDownloadPdf = () => {
+  // PDF sob demanda: a biblioteca só é baixada ao clicar em baixar.
+  const handleDownloadPdf = async () => {
     if (!requireCompleteAnthropometry('gerar o PDF')) return;
     try {
-      generateClinicalPDF(appState, ev);
+      await generateClinicalPDF(appState, ev);
       showToast('PDF de 2 páginas gerado com sucesso!');
     } catch {
       showToast('Abrindo visualização de impressão A4...', 'warning');
